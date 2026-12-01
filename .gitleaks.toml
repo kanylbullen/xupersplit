@@ -1,0 +1,10 @@
+# Gitleaks configuration. Keeps the default rules and allows the hits listed below.
+# Reviewed 2026-11-30: each one is a false positive, see the description.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Supabase publishable (anon) key. It is designed to ship in the browser bundle and is protected by row level security"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = ['''NEXT_PUBLIC_SUPABASE_ANON_KEY''']
