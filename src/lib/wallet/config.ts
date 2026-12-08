@@ -27,7 +27,10 @@ export const evmNetworks: [AppKitNetwork, ...AppKitNetwork[]] = [
 ];
 export const allNetworks: [AppKitNetwork, ...AppKitNetwork[]] = [
   ...evmNetworks,
-  solana,
+  // AppKit's .d.ts inlines viem's PrepareTransactionRequestPhase from the
+  // viem it was built against; viem >=2.58 added a phase, so the literal no
+  // longer matches. Runtime shape is unchanged — widen to AppKitNetwork.
+  solana as AppKitNetwork,
 ];
 
 export const wagmiAdapter = projectId
